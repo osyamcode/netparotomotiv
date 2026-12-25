@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0e">
+<title>NETPAR Yönetim Paneli</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--panel:#16161a;--line:#352f24;--accent:#d4a24c;--accent-soft:#f0c97a;--text:#f6f4ef;--muted:#b9b2a4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;padding:20px}
+.wrap{max-width:740px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+h1,h2{margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #453f34;background:#0e0e11;color:#fff;font-size:14px}
+.btn{border:none;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2a2722;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-gold{color:#181207;background:linear-gradient(135deg,#f3cb7b,#c48c32)}
+.btn-red{background:#9f2424;padding:7px 11px;font-size:12px}
+.btn-sm{background:#24211b;border:1px solid #453f34;padding:7px 11px;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{border:1px solid #352f24;background:#0e0e11;border-radius:12px;padding:12px;margin-bottom:8px}
+.item-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.hidden{display:none!important}
+.status{font-size:12px;color:var(--accent-soft);margin-top:8px;min-height:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login-card" class="card" style="max-width:400px;margin:48px auto">
+    <h1>NETPAR Giriş</h1>
+    <label>Kullanıcı</label>
+    <input id="username" type="text" value="netpar" autocomplete="username">
+    <label>Şifre</label>
+    <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+    <div class="row"><button class="btn btn-gold" id="login-btn" style="width:100%">Giriş Yap</button></div>
+    <div class="status" id="login-status"></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <div class="item-top">
+        <div>
+          <h1 style="margin:0">NETPAR Kontrol Paneli</h1>
+          <small id="role-badge" style="color:#b9b2a4"></small>
+        </div>
+        <button class="btn btn-red" id="logout-btn">Çıkış</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm" id="load-btn">Yenile</button>
+        <button class="btn btn-gold" id="save-btn">Kaydet</button>
+        <a class="btn btn-sm" href="../">Sayfayı Gör</a>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Genel Bilgiler</h2>
+      <label>Firma Adı</label>
+      <input id="company">
+      <label>WhatsApp (905439164906)</label>
+      <input id="whatsapp">
+    </div>
+
+    <div class="card">
+      <h2 id="form-title">Hesap Ekle</h2>
+      <input id="edit-id" type="hidden">
+      <label>Banka</label>
+      <input id="bank" placeholder="Vakıf Katılım">
+      <label>EFT Kodu</label>
+      <input id="eft" placeholder="00210">
+      <label>Alıcı</label>
+      <input id="recipient" placeholder="KARAMAN NETPAR OTOMOTİV">
+      <label>IBAN</label>
+      <input id="iban" placeholder="TR33 0021 ...">
+      <div class="row">
+        <button class="btn btn-gold" id="save-acc">Listeye İşle</button>
+        <button class="btn btn-sm hidden" id="cancel-edit">İptal</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Hesaplar</h2>
+      <div id="list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB_URL = "https://osyamsites-default-rtdb.europe-west1.firebasedatabase.app";
+const API_KEY = "AIzaSyCesJwryXDVVqTv9c-B99zPVloV2ThC9oY";
+const EMAIL_DOMAIN = "osyam.com";
+const LOCKED_SITE_KEY = "netpar";
+
+let auth = null;
+let siteData = { company: "", whatsapp: "", accounts: [] };
+
+const $ = id => document.getElementById(id);
+const setStatus = m => $("status").textContent = m;
+
+function userToEmail(raw) {
+  const clean = (raw || "").trim().toLowerCase();
+  if (!clean) return "";
+  return clean.includes("@") ? clean : `${clean}@${EMAIL_DOMAIN}`;
+}
+
+async function ensureFreshToken() {
+  if (!auth) throw new Error("Oturum yok.");
+  if (Date.now() < auth.expiresAt - 60000) return auth.idToken;
+  const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(API_KEY)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: auth.refreshToken })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error?.message || "Oturum yenilenemedi.");
+  auth.idToken = j.id_token;
+  auth.refreshToken = j.refresh_token;
+  auth.localId = j.user_id;
+  auth.expiresAt = Date.now() + Number(j.expires_in || 3600) * 1000;
+  return auth.idToken;
+}
+
+function renderList() {
+  const box = $("list");
+  box.innerHTML = "";
+  (siteData.accounts || []).forEach(a => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = `
+      <div class="item-top">
+        <div><strong>${a.bank}</strong> — ${a.recipient}<br><small>${a.iban}</small></div>
+        <div class="row" style="margin:0">
+          <button class="btn btn-sm" data-edit="${a.id}">Düzenle</button>
+          <button class="btn btn-red" data-del="${a.id}">Sil</button>
+        </div>
+      </div>`;
+    box.appendChild(div);
+  });
+}
+
+function resetForm() {
+  $("edit-id").value = ""; $("bank").value = ""; $("eft").value = ""; $("recipient").value = ""; $("iban").value = "";
+  $("form-title").textContent = "Hesap Ekle";
+  $("cancel-edit").classList.add("hidden");
+}
+
+async function loadSite() {
+  setStatus("Yükleniyor...");
+  const r = await fetch(`${DB_URL}/sites/${LOCKED_SITE_KEY}.json?t=${Date.now()}`);
+  const json = await r.json();
+  siteData = json ? {
+    company: json.company || "",
+    whatsapp: json.whatsapp || "",
+    accounts: Array.isArray(json.accounts)
+      ? json.accounts.filter(Boolean)
+      : Object.values(json.accounts || {}).filter(Boolean)
+  } : { company: "", whatsapp: "", accounts: [] };
+  $("company").value = siteData.company;
+  $("whatsapp").value = siteData.whatsapp;
+  renderList();
+  setStatus("Güncel veriler yüklendi.");
+}
+
+async function saveSite() {
+  siteData.company = $("company").value.trim();
+  siteData.whatsapp = $("whatsapp").value.replace(/\D/g, "");
+  setStatus("Kaydediliyor...");
+  try {
+    const token = await ensureFreshToken();
+    const r = await fetch(`${DB_URL}/sites/${LOCKED_SITE_KEY}.json?auth=${encodeURIComponent(token)}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(siteData)
+    });
+    if (!r.ok) return setStatus(`Yetki/Kayıt hatası (${r.status}).`);
+    setStatus("Kaydedildi. Sayfa anında güncellendi.");
+  } catch (e) {
+    setStatus("Hata: " + e.message);
+  }
+}
+
+$("login-btn").onclick = async () => {
+  const email = userToEmail($("username").value);
+  const password = $("password").value;
+  if (!email || !password) return $("login-status").textContent = "Kullanıcı ve şifre gir.";
+  $("login-status").textContent = "Giriş yapılıyor...";
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(API_KEY)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password, returnSecureToken: true })
+  });
+  const j = await r.json();
+  if (!r.ok) return $("login-status").textContent = "Kullanıcı veya şifre hatalı.";
+  auth = {
+    idToken: j.idToken,
+    refreshToken: j.refreshToken,
+    localId: j.localId,
+    email: j.email,
+    expiresAt: Date.now() + Number(j.expiresIn || 3600) * 1000
+  };
+  $("role-badge").textContent = `${LOCKED_SITE_KEY.toUpperCase()} · Aktif oturum`;
+  $("login-card").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  await loadSite();
+};
+
+$("logout-btn").onclick = () => { auth = null; location.reload(); };
+$("load-btn").onclick = loadSite;
+$("save-btn").onclick = saveSite;
+$("cancel-edit").onclick = resetForm;
+
+$("save-acc").onclick = () => {
+  const id = $("edit-id").value;
+  const acc = {
+    id: id || "acc-" + Date.now(),
+    bank: $("bank").value.trim(),
+    eft: $("eft").value.trim(),
+    recipient: $("recipient").value.trim().toUpperCase(),
+    iban: $("iban").value.replace(/\s+/g, "").toUpperCase()
+  };
+  if (!acc.bank || !acc.recipient || !acc.iban) return setStatus("Banka, alıcı ve IBAN gerekli.");
+  if (id) siteData.accounts = siteData.accounts.map(x => x.id === id ? acc : x);
+  else siteData.accounts.push(acc);
+  resetForm();
+  renderList();
+  setStatus("Listeye işlendi. Yayınlamak için 'Kaydet'e bas.");
+};
+
+$("list").onclick = e => {
+  const del = e.target.dataset.del;
+  const edit = e.target.dataset.edit;
+  if (del) { siteData.accounts = siteData.accounts.filter(x => x.id !== del); renderList(); }
+  if (edit) {
+    const a = siteData.accounts.find(x => x.id === edit);
+    if (!a) return;
+    $("edit-id").value = a.id; $("bank").value = a.bank; $("eft").value = a.eft || "";
+    $("recipient").value = a.recipient; $("iban").value = a.iban;
+    $("form-title").textContent = "Hesabı Düzenle";
+    $("cancel-edit").classList.remove("hidden");
+  }
+};
+</script>
+</body>
+</html>
