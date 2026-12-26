@@ -3,249 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0f">
-<meta name="description" content="Karaman Netpar Otomotiv ödeme bilgileri, IBAN kopyalama ve WhatsApp iletişim. OSYAM NFC.">
-<title>NETPAR Otomotiv — OSYAM NFC Ödeme Noktası</title>
+<meta name="theme-color" content="#050506">
+<title>OSYAM — NETPAR Ödeme & IBAN</title>
 <style>
-:root{color-scheme:dark;--bg:#0c0c0e;--panel:#16161a;--line:#2d2a24;--accent:#d4a24c;--accent-soft:#f0c97a;--text:#f6f4ef;--muted:#b9b2a4}
-*{box-sizing:border-box}
-body{margin:0;color:var(--text);font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse 900px 620px at 50% -180px,#d4a24c2e,transparent 75%),radial-gradient(ellipse at 100% 60%,#d4a24c14,transparent 45%),var(--bg);font-size:15px;line-height:1.5;min-height:100vh}
-button,a{font:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
-.icon{width:20px;height:20px;flex:0 0 auto}
-.shell{width:min(100% - 28px,1000px);margin-inline:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
-.brand-lockup{display:flex;align-items:center;gap:10px}
-.brand-lockup>svg{width:88px;height:auto}
-.nfc-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #d4a24c66;border-radius:100px;padding:7px 12px;color:var(--accent-soft);font-size:11px;font-weight:700;letter-spacing:.09em;background:#1c1913cc;white-space:nowrap}
-.hero{position:relative;overflow:hidden;border:1px solid #3a3224;border-radius:26px;padding:24px 20px;text-align:center;background:linear-gradient(135deg,#1b1916 0,#121215 55%,#0e0e11 100%);box-shadow:0 16px 50px #0009,inset 0 1px #ffffff12}
-.hero::after{content:"";position:absolute;right:-140px;top:-240px;width:460px;height:460px;border:1px solid #d4a24c26;border-radius:50%;pointer-events:none}
-.brand-plaque{background:#fff;border:1px solid #d4a24c88;border-radius:20px;max-width:300px;margin:0 auto 20px;padding:14px 18px;box-shadow:0 12px 32px #0008}
-.brand-plaque img{display:block;width:100%;height:auto;object-fit:contain}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:.17em;color:var(--accent-soft);text-transform:uppercase}
-.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px #d4a24c}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;color:#fff9ee}
-.pay-types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
-.pay-types span{color:var(--accent-soft);border:1px solid #59492c;background:#221d14;border-radius:6px;padding:3px 10px;font-size:10px;letter-spacing:.1em;font-weight:700}
-.wp-hero-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:13px 22px;border-radius:12px;background:linear-gradient(135deg,#25d366,#159643);color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 24px #25d36630;transition:transform .15s,filter .2s}
-.wp-hero-btn:hover{filter:brightness(1.08)}
-.wp-hero-btn:active{transform:scale(.98)}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:26px 0 14px}
-.kicker{color:var(--accent-soft);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:0 0 3px}
-h2{font-size:21px;margin:0;letter-spacing:-.03em}
-.count{font-size:11px;letter-spacing:.07em;color:var(--muted)}
+:root{
+  color-scheme:dark;
+  --bg:#050506;
+  --card:rgba(18,17,15,.92);
+  --line:rgba(218,183,108,.24);
+  --gold:#d8b065;
+  --gold-light:#f3dc9e;
+  --text:#f7f5f0;
+  --muted:#a69f93;
+  --ok:#34d399;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Inter","Segoe UI",Arial,sans-serif;font-size:15px}
+body{
+  background:
+    radial-gradient(ellipse 900px 440px at 50% -160px,rgba(216,176,101,.24),transparent 72%),
+    radial-gradient(ellipse 640px 340px at 50% 112%,rgba(216,176,101,.14),transparent 72%),
+    var(--bg);
+}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none}
+
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+.brand-head{text-align:center;margin-bottom:24px}
+.brand-head svg{width:190px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.85))}
+.brand-sub{margin:6px 0 0;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#c9c3b8;font-weight:700}
+
+.hero-card{
+  background:linear-gradient(180deg,rgba(25,23,20,.92),rgba(11,11,12,.96));
+  border:1px solid rgba(243,220,158,.32);
+  border-radius:26px;padding:22px 20px;margin-bottom:18px;
+  box-shadow:0 24px 70px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.hero-card h1{margin:0;font-size:clamp(20px,4vw,26px);font-weight:800;letter-spacing:-.02em}
+.hero-card p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+.wp-btn{
+  display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;
+  font-weight:800;font-size:13.5px;color:#062316;
+  background:linear-gradient(135deg,#4ade80,#16a34a);
+  box-shadow:0 10px 26px rgba(22,163,74,.35);
+  transition:transform .14s,filter .18s;white-space:nowrap;
+}
+.wp-btn:hover{filter:brightness(1.06)}
+.wp-btn:active{transform:scale(.97)}
+.wp-btn.hidden{display:none}
+
 .accounts{display:grid;gap:14px}
-.account{min-width:0;position:relative;padding:18px;border-radius:22px;border:1px solid #352f24;background:linear-gradient(135deg,#191815,#121215);box-shadow:0 14px 34px #0007,inset 0 1px #ffffff0d}
-.account:before{content:"";height:1px;width:55%;position:absolute;top:-1px;left:20px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.bank-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.bank-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#241f15;border:1px solid #6b542c;color:var(--accent-soft)}
-.bank-name{min-width:0;flex:1}
-.bank-name h3{font-size:18px;margin:0 0 2px;overflow-wrap:anywhere}
-.bank-name>span{font-size:11px;color:var(--muted)}
-.index{border:1px solid #483f2e;border-radius:8px;padding:4px 8px;color:var(--accent-soft);font-size:11px;font-weight:700}
-.fields{display:grid;gap:12px}
-.field{min-width:0;padding:14px;border:1px solid #2b2924;background:#0e0e11;border-radius:14px}
-.field-label{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.recipient{font-size:clamp(17px,4.5vw,20px);font-weight:800;color:#fff;margin:6px 0 12px;overflow-wrap:anywhere;user-select:all}
-.iban-field{border-color:#785b2a;background:linear-gradient(135deg,#211c12,#0e0e11)}
-.iban-field .field-label{color:var(--accent-soft)}
-.iban{display:flex;flex-wrap:wrap;gap:4px 7px;font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:clamp(15px,4vw,18px);color:#fbe3b1;margin:8px 0 14px;user-select:all}
-.iban span{white-space:nowrap}
-.btn{border:1px solid transparent;border-radius:10px;width:100%;min-height:46px;display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;font-size:13px;transition:transform .15s,filter .18s}
-.btn:active{transform:scale(.98)}
-.secondary{color:#f2ece0;background:#22201c;border-color:#453f34}
-.primary{color:#181207;background:linear-gradient(135deg,#f3cb7b,#c48c32);border-color:#f8dc9e;box-shadow:0 4px 18px #d4a24c30}
-.btn.is-copied,.quick.is-copied{background:#293b2b!important;border-color:#81a674!important;color:#e3f4d8!important}
-.actions{margin-top:12px}
-.quick{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;background:#151412;color:#ded6c6;border:1px solid #353129;border-radius:10px;font-size:12px;font-weight:600}
-.guide{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;margin:18px 0 0;border:1px solid #363024;border-radius:15px;background:#161512}
-.guide>.icon{color:var(--accent-soft);margin-top:2px}
-.guide p{color:var(--muted);font-size:12px;margin:0}
-.guide strong{color:#fff;display:block;margin-bottom:2px}
-.empty-box{border:1px dashed #4a402e;border-radius:16px;padding:24px;text-align:center;color:var(--muted);background:#121215}
-footer{margin-top:28px;padding:18px 0 28px;border-top:1px solid #26231d}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.footer-inner p{margin:0;color:var(--muted);font-size:11px}
-.footer-inner strong{display:block;color:#ede6d8;font-size:12px}
-.footer-admin{font-size:11px;color:var(--muted);border:1px solid #353129;padding:5px 10px;border-radius:8px}
-.footer-admin:hover{color:#fff;border-color:var(--accent)}
-#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:20;pointer-events:none;background:#f3cb7b;color:#181207;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:800;box-shadow:0 10px 30px #0009;transition:opacity .2s,transform .2s}
-#toast.visible{opacity:1;transform:translate(-50%,0)}
-@media(min-width:680px){
-  .hero{display:grid;grid-template-columns:0.85fr 1.15fr;gap:32px;align-items:center;text-align:left;padding:34px 40px}
-  .brand-plaque{margin:0;max-width:340px}
-  .eyebrow,.pay-types{justify-content:flex-start}
-  .accounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.acc-card{
+  background:linear-gradient(135deg,rgba(23,22,20,.96),rgba(10,10,11,.98));
+  border:1px solid var(--line);border-radius:22px;padding:18px;
+  box-shadow:0 14px 36px rgba(0,0,0,.55);
 }
-@media(max-width:679px){
-  .iban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;font-size:clamp(14px,4vw,17px)}
+.acc-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.bank-logo{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.12);
 }
+.bank-logo svg{width:30px;height:30px;display:block}
+.acc-meta{min-width:0;flex:1}
+.acc-meta strong{display:block;font-size:16.5px;font-weight:800}
+.acc-meta span{display:block;font-size:12px;color:var(--muted);margin-top:2px;word-break:break-word}
+.eft-pill{
+  font-size:11px;font-weight:700;color:var(--gold-light);
+  padding:5px 10px;border-radius:999px;
+  background:rgba(216,176,101,.12);border:1px solid rgba(216,176,101,.28);
+}
+
+.iban-box{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(8,8,9,.9);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:12px 14px;
+}
+.iban-code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;color:#f3ead2;letter-spacing:.03em;word-break:break-all}
+.copy-btn{
+  flex:0 0 auto;padding:8px 14px;border-radius:11px;font-size:12.5px;font-weight:800;
+  color:#1a1205;background:linear-gradient(135deg,#f6e2ab,#d8b065);
+  transition:transform .12s;
+}
+.copy-btn:active{transform:scale(.95)}
+
+.empty{
+  text-align:center;padding:32px 20px;border-radius:22px;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);
+}
+.foot{text-align:center;margin-top:28px;font-size:12px;color:#787268}
+.foot a{color:var(--gold-light)}
+
+#toast{
+  position:fixed;top:18px;left:50%;transform:translate(-50%,-16px);opacity:0;z-index:60;
+  background:#f3dc9e;color:#1a1306;font-weight:800;font-size:13px;
+  padding:11px 18px;border-radius:999px;pointer-events:none;
+  box-shadow:0 12px 30px rgba(0,0,0,.65);transition:opacity .2s,transform .2s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<header class="shell topbar">
-  <div class="brand-lockup">
-    <svg width="96" height="34" viewBox="0 0 190 68" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSYAM logosu">
-      <defs><linearGradient id="brushedSilver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f4f4f5"/><stop offset="50%" stop-color="#a1a1aa"/><stop offset="100%" stop-color="#e4e4e7"/></linearGradient></defs>
-      <path d="M81 12 C88 6, 102 6, 109 12" stroke="url(#brushedSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      <path d="M85 18 C90 14, 100 14, 105 18" stroke="url(#brushedSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      <path d="M89 24 C92 21.5, 98 21.5, 101 24" stroke="url(#brushedSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      <text x="95" y="58" text-anchor="middle" fill="url(#brushedSilver)" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="36" letter-spacing="3">OSYAM</text>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="osyamSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#b4b6bd"/>
+      <stop offset="100%" stop-color="#eceef2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="brand-head">
+    <svg viewBox="0 0 190 68" role="img" aria-label="OSYAM">
+      <path d="M81 12 C88 6, 102 6, 109 12" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M85 18 C90 14, 100 14, 105 18" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M89 24 C92 21.5, 98 21.5, 101 24" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <text x="95" y="58" text-anchor="middle" fill="url(#osyamSilver)" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="36" letter-spacing="3">OSYAM</text>
     </svg>
-  </div>
-  <span class="nfc-badge">OSYAM NFC</span>
-</header>
+    <p class="brand-sub">NFC Kart · IBAN Kopyalama</p>
+  </header>
 
-<main class="shell">
-  <section class="hero">
-    <div class="brand-plaque"><img src="logo.png" alt="NETPAR Otomotiv logosu"></div>
+  <section class="hero-card">
     <div>
-      <p class="eyebrow">Dijital ödeme noktası</p>
       <h1 id="company-name">Karaman Netpar Otomotiv</h1>
-      <div class="pay-types"><span>HAVALE</span><span>EFT</span><span>FAST</span></div>
-      <a id="wp-btn" class="wp-hero-btn" href="https://wa.me/905439164906?text=Merhaba%2C%20%C3%B6deme%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24m4.52 11.66c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.29"/></svg>
-        <span>WhatsApp ile İletişime Geç</span>
-      </a>
+      <p>Aktif banka hesaplarını tek dokunuşla kopyalayın.</p>
     </div>
+    <a id="wp-btn" class="wp-btn hidden" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.1 16.8L2 22l5.3-1.4A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3.1.8.8-3-.2-.3a9 9 0 1 1 7.2 4Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
   </section>
 
-  <section>
-    <div class="section-head">
-      <div><p class="kicker">Ödeme bilgileri</p><h2>Banka hesapları</h2></div>
-      <span class="count" id="acc-count">00 / HESAP</span>
-    </div>
-    <div class="accounts" id="accounts-list"></div>
-  </section>
+  <main id="accounts" class="accounts">
+    <div class="empty">Hesap bilgileri yükleniyor...</div>
+  </main>
 
-  <aside class="guide">
-    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
-    <p><strong>Ödeme yapmadan önce kontrol edin.</strong> IBAN boşluksuz kopyalanır. Bankanızdaki alıcı adı ve hesap numarasını doğruladıktan sonra transferinizi tamamlayın.</p>
-  </aside>
-</main>
+  <footer class="foot">
+    © 2026 OSYAM · <a href="./admin/">Yönetim Paneli</a>
+  </footer>
+</div>
 
-<footer class="shell">
-  <div class="footer-inner">
-    <p><strong id="footer-company">© 2026 Karaman Netpar Otomotiv</strong>OSYAM NFC ile dijital ödeme deneyimi</p>
-    <a class="footer-admin" href="admin/">Yönetim Paneli</a>
-  </div>
-</footer>
-
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast"></div>
 
 <script>
-const FIREBASE_DB_URL = "https://osyamsites-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "https://osyamsites-default-rtdb.europe-west1.firebasedatabase.app";
 const SITE_KEY = "netpar";
 
-const toast = document.getElementById("toast");
-let toastTimer;
+const BANK_LOGOS = {
+  "Vakıf Katılım": { bg: "#08332c", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M8 10h6l4 13 4-13h6L21 28h-6L8 10Z" fill="#00a78e"/><circle cx="18" cy="9" r="3" fill="#d8b065"/></svg>` },
+  "Ziraat Bankası": { bg: "#2b0b0c", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 6v24M18 11c-4 0-7-2-7-4 4 0 7 2 7 4Zm0 0c4 0 7-2 7-4-4 0-7 2-7 4Zm0 7c-5 0-8-2.5-8-5 5 0 8 2.5 8 5Zm0 0c5 0 8-2.5 8-5-5 0-8 2.5-8 5Zm0 7c-5 0-8-2.5-8-5 5 0 8 2.5 8 5Zm0 0c5 0 8-2.5 8-5-5 0-8 2.5-8 5Z" stroke="#e11d24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  "Garanti BBVA": { bg: "#0b2a14", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="14" cy="14" r="5" fill="#22c55e"/><circle cx="22" cy="14" r="5" fill="#22c55e"/><circle cx="14" cy="22" r="5" fill="#22c55e"/><circle cx="22" cy="22" r="5" fill="#22c55e"/><path d="M18 22v8" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+  "QNB Finansbank": { bg: "#0c1f3a", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 6v24M6 18h24M9.5 9.5l17 17M26.5 9.5l-17 17" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>` },
+  "İş Bankası": { bg: "#0a1c3d", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="10" r="3.2" fill="#3b82f6"/><path d="M11 26c0-4 3-7 7-7s7 3 7 7" stroke="#60a5fa" stroke-width="3.2" stroke-linecap="round"/><path d="M18 15v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>` },
+  "Yapı Kredi": { bg: "#0f2140", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 7 8 18l10 11 10-11L18 7Z" stroke="#60a5fa" stroke-width="2.6"/><circle cx="18" cy="18" r="4" fill="#fff"/></svg>` },
+  "Akbank": { bg: "#2e090a", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M9 27 18 8l9 19" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+  "Halkbank": { bg: "#082438", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" stroke="#38bdf8" stroke-width="2.8"/><path d="M12 18h12M18 12v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+  "VakıfBank": { bg: "#2e2208", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M8 10h5l5 16 5-16h5L21 28h-6L8 10Z" fill="#facc15"/></svg>` },
+  "Kuveyt Türk": { bg: "#072e21", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M10 26V10l8 8 8-8v16" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  "Enpara": { bg: "#24113d", svg: `<svg viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6" stroke="#a855f7" stroke-width="2.8"/><path d="M14 18h8M14 13h8M14 23h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>` }
+};
 
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("visible");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+function getBankBadge(name) {
+  return BANK_LOGOS[name] || {
+    bg: "#1f1d18",
+    svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 14 18 7l12 7v2H6v-2Zm3 4v8m6-8v8m6-8v8m6-8v8M6 28h24" stroke="#d8b065" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  };
 }
 
-function formatIban(raw) {
-  const clean = (raw || "").replace(/\s+/g, "").toUpperCase();
-  return clean.match(/.{1,4}/g) || [clean];
+let toastT;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove("show"), 2000);
 }
 
-function renderSite(data) {
-  const company = data?.company || "Karaman Netpar Otomotiv";
-  document.getElementById("company-name").textContent = company;
-  document.getElementById("footer-company").textContent = "© 2026 " + company;
-
-  const wp = (data?.whatsapp || "").replace(/\D/g, "");
-  const wpBtn = document.getElementById("wp-btn");
-  if (wp) {
-    wpBtn.href = `https://wa.me/${wp}?text=${encodeURIComponent("Merhaba, ödeme hakkında bilgi almak istiyorum.")}`;
-    wpBtn.style.display = "inline-flex";
-  } else {
-    wpBtn.style.display = "none";
-  }
-
-  const rawAccounts = data?.accounts;
-  const accounts = Array.isArray(rawAccounts)
-    ? rawAccounts.filter(Boolean)
-    : Object.values(rawAccounts || {}).filter(Boolean);
-
-  document.getElementById("acc-count").textContent = String(accounts.length).padStart(2, "0") + " / HESAP";
-  const container = document.getElementById("accounts-list");
-  container.innerHTML = "";
-
-  if (!accounts.length) {
-    container.innerHTML = `<div class="empty-box">Henüz kayıtlı banka hesabı bulunmuyor.</div>`;
-    return;
-  }
-
-  accounts.forEach((acc, i) => {
-    const cleanIban = (acc.iban || "").replace(/\s+/g, "").toUpperCase();
-    const groups = formatIban(cleanIban).map(g => `<span>${g}</span>`).join(" ");
-    const el = document.createElement("article");
-    el.className = "account";
-    el.dataset.bank = acc.bank || "Banka";
-    el.dataset.recipient = (acc.recipient || "").toUpperCase();
-    el.dataset.iban = cleanIban;
-    el.innerHTML = `
-      <div class="bank-top">
-        <div class="bank-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 9 9-5 9 5v2H3zM5 12v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg></div>
-        <div class="bank-name"><h3>${acc.bank || "Banka Hesabı"}</h3><span>${acc.eft ? "EFT kodu · " + acc.eft : "Havale / EFT / FAST"}</span></div>
-        <span class="index">${String(i + 1).padStart(2, "0")}</span>
-      </div>
-      <div class="fields">
-        <div class="field"><div class="field-label">ALICI ADI SOYADI</div><p class="recipient">${(acc.recipient || "").toUpperCase()}</p><button class="btn secondary" type="button" data-action="name"><span>İsmi kopyala</span></button></div>
-        <div class="field iban-field"><div class="field-label">IBAN NUMARASI</div><p class="iban">${groups}</p><button class="btn primary" type="button" data-action="iban"><span>IBAN kopyala</span></button></div>
-      </div>
-      <div class="actions"><button class="quick" type="button" data-action="all"><span>Tüm bilgileri kopyala</span></button></div>
-    `;
-    container.appendChild(el);
-  });
+function fmtIban(raw) {
+  const c = (raw || "").replace(/\s+/g, "").toUpperCase();
+  return (c.match(/.{1,4}/g) || [c]).join(" ");
 }
 
-async function copyText(text, btn, msg) {
-  let ok = false;
+async function init() {
   try {
-    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; }
-  } catch {}
-  if (!ok) {
-    const t = document.createElement("textarea");
-    t.value = text; t.style.cssText = "position:fixed;left:-9999px";
-    document.body.append(t); t.select();
-    try { ok = document.execCommand("copy"); } catch {}
-    t.remove();
-  }
-  if (!ok) return showToast("Kopyalanamadı.");
-  showToast(msg);
-  if (btn) {
-    const span = btn.querySelector("span");
-    const orig = btn.dataset.orig || span.textContent;
-    btn.dataset.orig = orig;
-    span.textContent = "Kopyalandı";
-    btn.classList.add("is-copied");
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => { span.textContent = orig; btn.classList.remove("is-copied"); }, 1700);
+    const r = await fetch(`${DB_URL}/sites/${SITE_KEY}.json?t=${Date.now()}`);
+    const j = await r.json() || {};
+    document.getElementById("company-name").textContent = j.company || "Karaman Netpar Otomotiv";
+
+    const wp = (j.whatsapp || "").replace(/\D/g, "");
+    const wpBtn = document.getElementById("wp-btn");
+    if (wp) {
+      wpBtn.href = `https://wa.me/${wp}`;
+      wpBtn.classList.remove("hidden");
+    }
+
+    const rawAccs = Array.isArray(j.accounts) ? j.accounts.filter(Boolean) : Object.values(j.accounts || {}).filter(Boolean);
+    const activeAccs = rawAccs.filter(a => a.active !== false);
+    const box = document.getElementById("accounts");
+
+    if (!activeAccs.length) {
+      box.innerHTML = `<div class="empty">Şu an aktif IBAN hesabı bulunmuyor.</div>`;
+      return;
+    }
+
+    box.innerHTML = "";
+    activeAccs.forEach(a => {
+      const logo = getBankBadge(a.bank);
+      const formatted = fmtIban(a.iban);
+      const card = document.createElement("article");
+      card.className = "acc-card";
+      card.innerHTML = `
+        <div class="acc-top">
+          <div class="bank-logo" style="background:${logo.bg}">${logo.svg}</div>
+          <div class="acc-meta">
+            <strong>${a.bank || "Banka"}</strong>
+            <span>${(a.recipient || "").toUpperCase()}</span>
+          </div>
+          ${a.eft ? `<span class="eft-pill">EFT ${a.eft}</span>` : ""}
+        </div>
+        <div class="iban-box">
+          <span class="iban-code">${formatted}</span>
+          <button class="copy-btn" type="button">Kopyala</button>
+        </div>`;
+      card.querySelector(".copy-btn").onclick = async () => {
+        const clean = (a.iban || "").replace(/\s+/g, "").toUpperCase();
+        try { await navigator.clipboard.writeText(clean); } catch {
+          const ta = document.createElement("textarea");
+          ta.value = clean; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        toast("IBAN kopyalandı");
+      };
+      box.appendChild(card);
+    });
+  } catch {
+    document.getElementById("accounts").innerHTML = `<div class="empty">Bağlantı kurulamadı.</div>`;
   }
 }
-
-document.getElementById("accounts-list").addEventListener("click", e => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-  const card = btn.closest(".account");
-  const { bank, recipient, iban } = card.dataset;
-  if (btn.dataset.action === "name") copyText(recipient, btn, "Alıcı adı kopyalandı");
-  if (btn.dataset.action === "iban") copyText(iban, btn, "IBAN boşluksuz kopyalandı");
-  if (btn.dataset.action === "all") copyText(`Banka: ${bank}\nAlıcı: ${recipient}\nIBAN: ${iban}`, btn, "Tüm bilgiler kopyalandı");
-});
-
-(async function loadFromFirebase() {
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/sites/${SITE_KEY}.json?t=${Date.now()}`);
-    if (res.ok) renderSite(await res.json());
-  } catch (e) {
-    console.error("Firebase okuma hatası:", e);
-  }
-})();
+init();
 </script>
 </body>
 </html>
