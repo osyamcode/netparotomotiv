@@ -2,243 +2,604 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0c0e">
-<title>NETPAR Yönetim Paneli</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<title>OSYAM — NETPAR Yönetim Paneli</title>
 <style>
-:root{color-scheme:dark;--bg:#0c0c0e;--panel:#16161a;--line:#352f24;--accent:#d4a24c;--accent-soft:#f0c97a;--text:#f6f4ef;--muted:#b9b2a4}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;padding:20px}
-.wrap{max-width:740px;margin:0 auto}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-h1,h2{margin:0 0 10px}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
-input{width:100%;padding:11px;border-radius:10px;border:1px solid #453f34;background:#0e0e11;color:#fff;font-size:14px}
-.btn{border:none;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2a2722;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn-gold{color:#181207;background:linear-gradient(135deg,#f3cb7b,#c48c32)}
-.btn-red{background:#9f2424;padding:7px 11px;font-size:12px}
-.btn-sm{background:#24211b;border:1px solid #453f34;padding:7px 11px;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.item{border:1px solid #352f24;background:#0e0e11;border-radius:12px;padding:12px;margin-bottom:8px}
-.item-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+:root{
+  color-scheme:dark;
+  --bg:#050506;
+  --card:rgba(17,16,15,.92);
+  --line:rgba(218,183,108,.22);
+  --line-soft:rgba(255,255,255,.08);
+  --gold:#d8b065;
+  --gold-light:#f3dc9e;
+  --text:#f7f5f0;
+  --muted:#9f988c;
+  --ok:#34d399;
+  --ok-bg:rgba(16,185,129,.15);
+  --off:#f87171;
+  --off-bg:rgba(239,68,68,.15);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans","Inter","Segoe UI",Arial,sans-serif;font-size:15px}
+button,input,select,a{font:inherit;color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none}
 .hidden{display:none!important}
-.status{font-size:12px;color:var(--accent-soft);margin-top:8px;min-height:18px}
+
+/* --- LOGIN WITH background.png --- */
+.login-shell{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 18px 190px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(5,5,6,.45) 0%,rgba(5,5,6,.58) 55%,rgba(5,5,6,.2) 100%),
+    url("background.png") center bottom / cover no-repeat,
+    #050506;
+}
+.login-top{width:100%;max-width:410px;text-align:center;position:relative;z-index:2;margin-bottom:26px}
+.osyam-hero-logo{width:210px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 26px rgba(0,0,0,.9))}
+.osyam-hero-sub{margin:6px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.32em;color:#dcd7cd;text-transform:uppercase;text-shadow:0 2px 10px #000}
+
+.login-card{
+  width:100%;max-width:392px;position:relative;z-index:2;
+  background:linear-gradient(180deg,rgba(26,25,26,.78) 0%,rgba(10,10,12,.90) 100%);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:26px;padding:44px 22px 22px;
+  box-shadow:0 28px 80px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:blur(20px);
+}
+.login-card::after{
+  content:"";position:absolute;right:-1px;bottom:-1px;width:120px;height:64px;
+  border-right:2px solid rgba(243,220,158,.82);border-bottom:2px solid rgba(243,220,158,.82);
+  border-bottom-right-radius:26px;
+  box-shadow:8px 8px 24px rgba(243,220,158,.28);
+  pointer-events:none;
+}
+.lock-badge{
+  position:absolute;top:-30px;left:50%;transform:translateX(-50%);
+  width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 25%,#2d2820,#0d0d0f);
+  border:1.5px solid rgba(243,220,158,.75);
+  box-shadow:0 0 28px rgba(216,176,101,.42),0 10px 24px rgba(0,0,0,.8);
+  color:#f5f5f7;
+}
+.login-card h1{margin:0 0 4px;text-align:center;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.login-card .desc{margin:0 0 20px;text-align:center;font-size:12.5px;color:#c2bdb4}
+
+.field-box{
+  position:relative;display:flex;align-items:center;gap:12px;
+  height:52px;padding:0 15px;margin-bottom:12px;border-radius:14px;
+  background:rgba(12,12,14,.82);
+  border:1px solid rgba(255,255,255,.15);
+  transition:border-color .18s,box-shadow .18s;
+}
+.field-box:focus-within{border-color:rgba(243,220,158,.75);box-shadow:0 0 0 3px rgba(216,176,101,.14)}
+.field-box svg{width:19px;height:19px;color:#d0cbc2;flex:0 0 auto}
+.field-box input,.field-box select{
+  width:100%;height:100%;border:none;background:transparent;outline:none;font-size:14.5px;color:#f7f5f0;
+}
+.field-box input::placeholder{color:#8e8981}
+.field-box select option{background:#121214;color:#f7f5f0}
+.eye-btn{display:grid;place-items:center;padding:4px;color:#a8a39a}
+.eye-btn:hover{color:#fff}
+
+.btn-login-silver{
+  width:100%;height:52px;margin-top:6px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:16px;font-weight:800;color:#111113;
+  background:linear-gradient(180deg,#ffffff 0%,#cfd0d6 48%,#86878f 100%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 1px 0 #fff;
+  transition:transform .14s,filter .18s;
+}
+.btn-login-silver:hover{filter:brightness(1.05)}
+.btn-login-silver:active{transform:scale(.98)}
+.login-msg{text-align:center;font-size:12px;color:#fca5a5;min-height:16px;margin-top:10px}
+.sec-foot{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;font-size:12px;color:#d6d2c9;text-shadow:0 2px 10px #000}
+.sec-foot svg{width:15px;height:15px;color:var(--gold-light)}
+
+/* --- APP SHELL --- */
+.app-shell{max-width:860px;margin:0 auto;padding:18px 16px 112px}
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;margin-bottom:20px;border-radius:20px;
+  background:rgba(16,15,14,.88);border:1px solid var(--line-soft);
+  backdrop-filter:blur(14px);
+}
+.app-brand{display:flex;align-items:center;gap:12px}
+.app-brand svg{width:96px;height:auto;display:block}
+.app-chip{
+  font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-light);padding:4px 9px;border-radius:999px;
+  border:1px solid rgba(216,176,101,.35);background:rgba(216,176,101,.1);
+}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.top-left h1{margin:0;font-size:clamp(22px,4vw,28px);font-weight:800;letter-spacing:-.025em}
+.top-left p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+
+.btn-gold{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:999px;font-weight:800;font-size:13.5px;color:#1b1305;
+  background:linear-gradient(135deg,#f6e2ab 0%,#d8b065 55%,#a87b30 100%);
+  box-shadow:0 8px 26px rgba(216,176,101,.32),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .14s,filter .18s;white-space:nowrap;
+}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-gold:active{transform:scale(.97)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;text-align:center}
+.stat-val{font-size:24px;font-weight:800;color:var(--gold-light);line-height:1.1}
+.stat-lbl{font-size:11.5px;color:var(--muted);margin-top:5px}
+.panel-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
+.panel-card h2{margin:0 0 10px;font-size:16.5px;font-weight:700}
+
+/* --- IBAN LIST & REAL BANK LOGOS --- */
+.iban-list{display:grid;gap:12px}
+.iban-item{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;
+  background:linear-gradient(135deg,rgba(23,22,20,.96),rgba(11,11,12,.98));
+  border:1px solid rgba(218,183,108,.2);border-radius:20px;
+  transition:border-color .18s,transform .18s;
+}
+.iban-item:hover{border-color:rgba(243,220,158,.5);transform:translateY(-1px)}
+.bank-logo-box{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);overflow:hidden;
+}
+.bank-logo-box svg{width:30px;height:30px;display:block}
+.iban-info{min-width:0;flex:1}
+.iban-info strong{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iban-info .rec{display:block;font-size:11.5px;color:#c2bbb0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iban-info .code{display:block;font-family:Consolas,"Courier New",monospace;font-size:12px;color:#e5decb;margin-top:4px;word-break:break-all}
+
+.badge{padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;flex:0 0 auto;border:1px solid transparent}
+.badge.ok{color:var(--ok);background:var(--ok-bg);border-color:rgba(52,211,153,.32)}
+.badge.off{color:var(--off);background:var(--off-bg);border-color:rgba(248,113,113,.32)}
+
+.icon-actions{display:flex;gap:7px;flex:0 0 auto}
+.ico-btn{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#ddd8ce;
+}
+.ico-btn:hover{border-color:var(--gold);color:var(--gold-light)}
+.ico-btn.del:hover{border-color:var(--off);color:var(--off);background:var(--off-bg)}
+.ico-btn svg{width:15px;height:15px}
+
+.bottom-nav{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  width:min(calc(100% - 28px),460px);height:68px;z-index:20;
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
+  background:rgba(13,12,11,.94);backdrop-filter:blur(20px);
+  border:1px solid rgba(243,220,158,.32);border-radius:24px;
+}
+.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:11.5px;font-weight:600;color:#938d83;position:relative}
+.nav-btn svg{width:20px;height:20px}
+.nav-btn.active{color:var(--gold-light)}
+.nav-btn.active::before{
+  content:"";position:absolute;top:0;width:54px;height:2.5px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+}
+
+.modal-back{
+  position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
+  display:flex;align-items:flex-end;justify-content:center;padding:16px;
+}
+@media(min-width:600px){.modal-back{align-items:center}}
+.modal{
+  width:100%;max-width:440px;position:relative;
+  background:linear-gradient(180deg,#1c1915,#0c0c0d);
+  border:1px solid rgba(243,220,158,.36);border-radius:28px;padding:32px 22px 22px;
+}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#9c968b;background:rgba(255,255,255,.06)}
+.modal-ico{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,220,158,.6);color:var(--gold-light);background:radial-gradient(circle,#2f2718,#11100e)}
+.modal h3{margin:0 0 4px;text-align:center;font-size:20px;font-weight:800}
+.modal .sub{margin:0 0 18px;text-align:center;font-size:12px;color:var(--muted)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 14px;font-size:13px;color:#ddd7ca}
+.field-lbl{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 5px;font-weight:600}
+.btn-outline{width:100%;height:46px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#f2ede2;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-outline.danger{color:#fca5a5;border-color:rgba(248,113,113,.35);background:rgba(239,68,68,.09)}
+.btn-sm-dark{padding:8px 13px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e6e0d5}
+
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-16px);opacity:0;z-index:60;background:#f3dc9e;color:#1a1306;font-weight:800;font-size:13px;padding:11px 18px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){
+  .iban-item{flex-wrap:wrap;padding:14px}
+  .iban-info{min-width:calc(100% - 64px)}
+  .badge{margin-left:62px}
+  .icon-actions{margin-left:auto}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="login-card" class="card" style="max-width:400px;margin:48px auto">
-    <h1>NETPAR Giriş</h1>
-    <label>Kullanıcı</label>
-    <input id="username" type="text" value="netpar" autocomplete="username">
-    <label>Şifre</label>
-    <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
-    <div class="row"><button class="btn btn-gold" id="login-btn" style="width:100%">Giriş Yap</button></div>
-    <div class="status" id="login-status"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="osyamSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#b4b6bd"/>
+      <stop offset="100%" stop-color="#eceef2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- LOGIN -->
+<section id="login-view" class="login-shell">
+  <div class="login-top">
+    <svg class="osyam-hero-logo" viewBox="0 0 190 68" role="img" aria-label="OSYAM">
+      <path d="M81 12 C88 6, 102 6, 109 12" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M85 18 C90 14, 100 14, 105 18" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M89 24 C92 21.5, 98 21.5, 101 24" stroke="url(#osyamSilver)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <text x="95" y="58" text-anchor="middle" fill="url(#osyamSilver)" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="36" letter-spacing="3">OSYAM</text>
+    </svg>
+    <p class="osyam-hero-sub">NFC KART · IBAN KOPYALAMA</p>
   </div>
 
-  <div id="app" class="hidden">
-    <div class="card">
-      <div class="item-top">
-        <div>
-          <h1 style="margin:0">NETPAR Kontrol Paneli</h1>
-          <small id="role-badge" style="color:#b9b2a4"></small>
-        </div>
-        <button class="btn btn-red" id="logout-btn">Çıkış</button>
-      </div>
-      <div class="row">
-        <button class="btn btn-sm" id="load-btn">Yenile</button>
-        <button class="btn btn-gold" id="save-btn">Kaydet</button>
-        <a class="btn btn-sm" href="../">Sayfayı Gör</a>
-      </div>
-      <div class="status" id="status"></div>
+  <div class="login-card">
+    <div class="lock-badge">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1>Yönetici Girişi</h1>
+    <p class="desc">Devam etmek için bilgilerinizi girin</p>
+
+    <div class="field-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+      <input id="username" type="text" value="netpar" placeholder="Kullanıcı Adı" autocomplete="username">
+    </div>
+    <div class="field-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <input id="password" type="password" placeholder="Şifre" autocomplete="current-password">
+      <button type="button" class="eye-btn" id="toggle-pw" aria-label="Şifreyi göster">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.2A10.9 10.9 0 0 1 12 4c7 0 10 8 10 8a17.5 17.5 0 0 1-3.2 4.5M6.6 6.6A17.8 17.8 0 0 0 2 12s3 8 10 8a10.6 10.6 0 0 0 5.4-1.5"/></svg>
+      </button>
     </div>
 
-    <div class="card">
-      <h2>Genel Bilgiler</h2>
-      <label>Firma Adı</label>
-      <input id="company">
-      <label>WhatsApp (905439164906)</label>
-      <input id="whatsapp">
+    <button id="login-btn" class="btn-login-silver">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      <span>Giriş Yap</span>
+    </button>
+    <div id="login-msg" class="login-msg"></div>
+    <div class="sec-foot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Yetkisiz erişim yasaktır.</span>
     </div>
+  </div>
+</section>
 
-    <div class="card">
-      <h2 id="form-title">Hesap Ekle</h2>
-      <input id="edit-id" type="hidden">
-      <label>Banka</label>
-      <input id="bank" placeholder="Vakıf Katılım">
-      <label>EFT Kodu</label>
-      <input id="eft" placeholder="00210">
-      <label>Alıcı</label>
-      <input id="recipient" placeholder="KARAMAN NETPAR OTOMOTİV">
-      <label>IBAN</label>
-      <input id="iban" placeholder="TR33 0021 ...">
-      <div class="row">
-        <button class="btn btn-gold" id="save-acc">Listeye İşle</button>
-        <button class="btn btn-sm hidden" id="cancel-edit">İptal</button>
+<!-- APP -->
+<main id="app-view" class="app-shell hidden">
+  <div class="app-header">
+    <div class="app-brand">
+      <svg viewBox="0 0 190 68" role="img" aria-label="OSYAM">
+        <path d="M81 12 C88 6, 102 6, 109 12" stroke="url(#osyamSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M85 18 C90 14, 100 14, 105 18" stroke="url(#osyamSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M89 24 C92 21.5, 98 21.5, 101 24" stroke="url(#osyamSilver)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <text x="95" y="58" text-anchor="middle" fill="url(#osyamSilver)" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="36" letter-spacing="3">OSYAM</text>
+      </svg>
+      <span class="app-chip">NETPAR</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn-sm-dark" href="../" target="_blank">Sayfayı Gör</a>
+      <button class="btn-sm-dark" id="top-logout">Çıkış</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="top-left">
+      <h1 id="page-title">IBAN Yönetimi</h1>
+      <p id="page-sub">IBAN bilgilerinizi buradan yönetebilirsiniz.</p>
+    </div>
+    <button id="open-add" class="btn-gold">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Yeni IBAN Ekle</span>
+    </button>
+  </header>
+
+  <section id="tab-home" class="hidden">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val" id="st-total">0</div><div class="stat-lbl">Toplam IBAN</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-active" style="color:var(--ok)">0</div><div class="stat-lbl">Aktif Hesap</div></div>
+      <div class="stat-card"><div class="stat-val" id="st-passive" style="color:var(--off)">0</div><div class="stat-lbl">Pasif Hesap</div></div>
+    </div>
+    <div class="panel-card">
+      <h2 id="home-company">Karaman Netpar Otomotiv</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--muted)">Canlı ödeme sayfanız Firebase üzerinden anlık olarak güncellenir.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+        <a class="btn-gold" style="border-radius:14px;height:46px" href="../" target="_blank">Canlı Sayfayı Aç</a>
+        <button class="btn-outline" id="home-sync">Verileri Yenile</button>
       </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>Hesaplar</h2>
-      <div id="list"></div>
+  <section id="tab-ibans">
+    <div id="iban-list" class="iban-list"></div>
+  </section>
+
+  <section id="tab-settings" class="hidden">
+    <div class="panel-card">
+      <h2>Firma & İletişim</h2>
+      <label class="field-lbl">Firma Adı</label>
+      <div class="field-box"><input id="set-company" type="text" placeholder="Karaman Netpar Otomotiv"></div>
+      <label class="field-lbl">WhatsApp Numarası (905XXXXXXXXX)</label>
+      <div class="field-box"><input id="set-wp" type="tel" placeholder="905439164906"></div>
+      <button id="save-settings" class="btn-gold" style="width:100%;border-radius:14px;height:48px;margin-top:6px">Ayarları Kaydet</button>
     </div>
+    <div class="panel-card">
+      <h2>Oturum</h2>
+      <button id="logout-btn" class="btn-outline danger">Çıkış Yap</button>
+    </div>
+  </section>
+</main>
+
+<nav id="bottom-nav" class="bottom-nav hidden">
+  <button class="nav-btn" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10.5 9-7 9 7V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20v-9.5Z"/><path d="M9 21.5V14h6v7.5"/></svg>
+    <span>Ana Panel</span>
+  </button>
+  <button class="nav-btn active" data-tab="ibans">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5v2H3zM5 11v6m4.5-6v6m5-6v6m4.5-6v6M3 20h18"/></svg>
+    <span>IBANlar</span>
+  </button>
+  <button class="nav-btn" data-tab="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+    <span>Ayarlar</span>
+  </button>
+</nav>
+
+<div id="modal-back" class="modal-back hidden">
+  <div class="modal">
+    <button class="modal-close" id="close-modal" aria-label="Kapat">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-ico">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-5 9 5v2H3zM5 11v6m4.5-6v6m5-6v6m4.5-6v6M3 20h18"/></svg>
+    </div>
+    <h3 id="modal-title">Yeni IBAN Ekle</h3>
+    <p class="sub">Banka bilgilerini doldurun</p>
+
+    <input type="hidden" id="edit-id">
+    <div class="field-box">
+      <select id="m-bank">
+        <option value="Vakıf Katılım" data-eft="00210">Vakıf Katılım</option>
+        <option value="Ziraat Bankası" data-eft="00010">Ziraat Bankası</option>
+        <option value="Garanti BBVA" data-eft="00062">Garanti BBVA</option>
+        <option value="QNB Finansbank" data-eft="00111">QNB Finansbank</option>
+        <option value="İş Bankası" data-eft="00064">İş Bankası</option>
+        <option value="Yapı Kredi" data-eft="00067">Yapı Kredi</option>
+        <option value="Akbank" data-eft="00046">Akbank</option>
+        <option value="Halkbank" data-eft="00012">Halkbank</option>
+        <option value="VakıfBank" data-eft="00015">VakıfBank</option>
+        <option value="Kuveyt Türk" data-eft="00205">Kuveyt Türk</option>
+        <option value="Enpara" data-eft="00111">Enpara</option>
+      </select>
+    </div>
+    <div class="field-box"><input id="m-rec" type="text" placeholder="Alıcı Adı Soyadı"></div>
+    <div class="field-box"><input id="m-eft" type="text" placeholder="EFT Kodu (örn: 00210)"></div>
+    <div class="field-box"><input id="m-iban" type="text" placeholder="IBAN Numarası (TR...)"></div>
+    <div class="switch-row">
+      <span>Durum: Aktif olarak yayınla</span>
+      <input id="m-active" type="checkbox" checked style="width:18px;height:18px;accent-color:#d8b065">
+    </div>
+    <button id="m-save" class="btn-gold" style="width:100%;height:48px;border-radius:14px;font-size:15px">+ Kaydet</button>
   </div>
 </div>
+
+<div id="toast"></div>
 
 <script>
 const DB_URL = "https://osyamsites-default-rtdb.europe-west1.firebasedatabase.app";
 const API_KEY = "AIzaSyCesJwryXDVVqTv9c-B99zPVloV2ThC9oY";
 const EMAIL_DOMAIN = "osyam.com";
-const LOCKED_SITE_KEY = "netpar";
+const SITE_KEY = "netpar";
 
-let auth = null;
-let siteData = { company: "", whatsapp: "", accounts: [] };
+const BANK_LOGOS = {
+  "Vakıf Katılım": { bg: "#08332c", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M8 10h6l4 13 4-13h6L21 28h-6L8 10Z" fill="#00a78e"/><circle cx="18" cy="9" r="3" fill="#d8b065"/></svg>` },
+  "Ziraat Bankası": { bg: "#2b0b0c", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 6v24M18 11c-4 0-7-2-7-4 4 0 7 2 7 4Zm0 0c4 0 7-2 7-4-4 0-7 2-7 4Zm0 7c-5 0-8-2.5-8-5 5 0 8 2.5 8 5Zm0 0c5 0 8-2.5 8-5-5 0-8 2.5-8 5Zm0 7c-5 0-8-2.5-8-5 5 0 8 2.5 8 5Zm0 0c5 0 8-2.5 8-5-5 0-8 2.5-8 5Z" stroke="#e11d24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  "Garanti BBVA": { bg: "#0b2a14", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="14" cy="14" r="5" fill="#22c55e"/><circle cx="22" cy="14" r="5" fill="#22c55e"/><circle cx="14" cy="22" r="5" fill="#22c55e"/><circle cx="22" cy="22" r="5" fill="#22c55e"/><path d="M18 22v8" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+  "QNB Finansbank": { bg: "#0c1f3a", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 6v24M6 18h24M9.5 9.5l17 17M26.5 9.5l-17 17" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>` },
+  "İş Bankası": { bg: "#0a1c3d", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="10" r="3.2" fill="#3b82f6"/><path d="M11 26c0-4 3-7 7-7s7 3 7 7" stroke="#60a5fa" stroke-width="3.2" stroke-linecap="round"/><path d="M18 15v13" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>` },
+  "Yapı Kredi": { bg: "#0f2140", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 7 8 18l10 11 10-11L18 7Z" stroke="#60a5fa" stroke-width="2.6"/><circle cx="18" cy="18" r="4" fill="#fff"/></svg>` },
+  "Akbank": { bg: "#2e090a", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M9 27 18 8l9 19" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>` },
+  "Halkbank": { bg: "#082438", svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" stroke="#38bdf8" stroke-width="2.8"/><path d="M12 18h12M18 12v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>` },
+  "VakıfBank": { bg: "#2e2208", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M8 10h5l5 16 5-16h5L21 28h-6L8 10Z" fill="#facc15"/></svg>` },
+  "Kuveyt Türk": { bg: "#072e21", svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M10 26V10l8 8 8-8v16" stroke="#10b981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  "Enpara": { bg: "#24113d", svg: `<svg viewBox="0 0 36 36" fill="none"><rect x="9" y="9" width="18" height="18" rx="6" stroke="#a855f7" stroke-width="2.8"/><path d="M14 18h8M14 13h8M14 23h6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>` }
+};
 
-const $ = id => document.getElementById(id);
-const setStatus = m => $("status").textContent = m;
-
-function userToEmail(raw) {
-  const clean = (raw || "").trim().toLowerCase();
-  if (!clean) return "";
-  return clean.includes("@") ? clean : `${clean}@${EMAIL_DOMAIN}`;
+function getBankBadge(name) {
+  return BANK_LOGOS[name] || {
+    bg: "#1f1d18",
+    svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M6 14 18 7l12 7v2H6v-2Zm3 4v8m6-8v8m6-8v8m6-8v8M6 28h24" stroke="#d8b065" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  };
 }
 
-async function ensureFreshToken() {
-  if (!auth) throw new Error("Oturum yok.");
+let auth = null;
+let siteData = { company: "Karaman Netpar Otomotiv", whatsapp: "", accounts: [] };
+
+const $ = id => document.getElementById(id);
+let toastT;
+function toast(msg) {
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2300);
+}
+function fmtIban(raw) {
+  const c = (raw || "").replace(/\s+/g, "").toUpperCase();
+  return (c.match(/.{1,4}/g) || [c]).join(" ");
+}
+function userToEmail(raw) {
+  const c = (raw || "").trim().toLowerCase();
+  return !c ? "" : (c.includes("@") ? c : `${c}@${EMAIL_DOMAIN}`);
+}
+
+async function getToken() {
+  if (!auth) throw new Error("Oturum yok");
   if (Date.now() < auth.expiresAt - 60000) return auth.idToken;
   const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(API_KEY)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: auth.refreshToken })
   });
   const j = await r.json();
-  if (!r.ok) throw new Error(j.error?.message || "Oturum yenilenemedi.");
-  auth.idToken = j.id_token;
-  auth.refreshToken = j.refresh_token;
-  auth.localId = j.user_id;
+  if (!r.ok) throw new Error("Oturum yenilenemedi");
+  auth.idToken = j.id_token; auth.refreshToken = j.refresh_token;
   auth.expiresAt = Date.now() + Number(j.expires_in || 3600) * 1000;
   return auth.idToken;
 }
 
-function renderList() {
-  const box = $("list");
+async function pushSite() {
+  const token = await getToken();
+  const r = await fetch(`${DB_URL}/sites/${SITE_KEY}.json?auth=${encodeURIComponent(token)}`, {
+    method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(siteData)
+  });
+  if (!r.ok) throw new Error(`Kayıt hatası (${r.status})`);
+}
+
+async function loadSite() {
+  const r = await fetch(`${DB_URL}/sites/${SITE_KEY}.json?t=${Date.now()}`);
+  const j = await r.json();
+  const accs = Array.isArray(j?.accounts) ? j.accounts.filter(Boolean) : Object.values(j?.accounts || {}).filter(Boolean);
+  siteData = {
+    company: j?.company || "Karaman Netpar Otomotiv",
+    whatsapp: j?.whatsapp || "",
+    accounts: accs.map(a => ({ ...a, active: a.active !== false }))
+  };
+  renderAll();
+}
+
+function renderAll() {
+  const list = siteData.accounts || [];
+  const activeCount = list.filter(a => a.active !== false).length;
+  $("st-total").textContent = list.length;
+  $("st-active").textContent = activeCount;
+  $("st-passive").textContent = list.length - activeCount;
+  $("home-company").textContent = siteData.company;
+  $("set-company").value = siteData.company;
+  $("set-wp").value = siteData.whatsapp;
+
+  const box = $("iban-list");
   box.innerHTML = "";
-  (siteData.accounts || []).forEach(a => {
+  if (!list.length) {
+    box.innerHTML = `<div class="panel-card" style="text-align:center;color:var(--muted)">Henüz IBAN eklenmedi.</div>`;
+    return;
+  }
+  list.forEach(a => {
+    const logo = getBankBadge(a.bank);
+    const isOk = a.active !== false;
     const div = document.createElement("div");
-    div.className = "item";
+    div.className = "iban-item";
     div.innerHTML = `
-      <div class="item-top">
-        <div><strong>${a.bank}</strong> — ${a.recipient}<br><small>${a.iban}</small></div>
-        <div class="row" style="margin:0">
-          <button class="btn btn-sm" data-edit="${a.id}">Düzenle</button>
-          <button class="btn btn-red" data-del="${a.id}">Sil</button>
-        </div>
+      <div class="bank-logo-box" style="background:${logo.bg}">${logo.svg}</div>
+      <div class="iban-info">
+        <strong>${a.bank || "Banka"}</strong>
+        <span class="rec">${(a.recipient || "").toUpperCase()}</span>
+        <span class="code">${fmtIban(a.iban)}</span>
+      </div>
+      <button class="badge ${isOk ? "ok" : "off"}" data-toggle="${a.id}">${isOk ? "Aktif" : "Pasif"}</button>
+      <div class="icon-actions">
+        <button class="ico-btn" data-edit="${a.id}" aria-label="Düzenle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="ico-btn del" data-del="${a.id}" aria-label="Sil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+        </button>
       </div>`;
     box.appendChild(div);
   });
 }
 
-function resetForm() {
-  $("edit-id").value = ""; $("bank").value = ""; $("eft").value = ""; $("recipient").value = ""; $("iban").value = "";
-  $("form-title").textContent = "Hesap Ekle";
-  $("cancel-edit").classList.add("hidden");
-}
+const tabMeta = {
+  home: ["Ana Panel", "Ödeme noktanızın canlı özeti."],
+  ibans: ["IBAN Yönetimi", "IBAN bilgilerinizi buradan yönetebilirsiniz."],
+  settings: ["Ayarlar", "Firma ve iletişim bilgilerini güncelleyin."]
+};
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    ["home", "ibans", "settings"].forEach(k => $("tab-" + k).classList.toggle("hidden", k !== t));
+    $("page-title").textContent = tabMeta[t][0];
+    $("page-sub").textContent = tabMeta[t][1];
+    $("open-add").classList.toggle("hidden", t !== "ibans");
+  };
+});
 
-async function loadSite() {
-  setStatus("Yükleniyor...");
-  const r = await fetch(`${DB_URL}/sites/${LOCKED_SITE_KEY}.json?t=${Date.now()}`);
-  const json = await r.json();
-  siteData = json ? {
-    company: json.company || "",
-    whatsapp: json.whatsapp || "",
-    accounts: Array.isArray(json.accounts)
-      ? json.accounts.filter(Boolean)
-      : Object.values(json.accounts || {}).filter(Boolean)
-  } : { company: "", whatsapp: "", accounts: [] };
-  $("company").value = siteData.company;
-  $("whatsapp").value = siteData.whatsapp;
-  renderList();
-  setStatus("Güncel veriler yüklendi.");
-}
-
-async function saveSite() {
-  siteData.company = $("company").value.trim();
-  siteData.whatsapp = $("whatsapp").value.replace(/\D/g, "");
-  setStatus("Kaydediliyor...");
-  try {
-    const token = await ensureFreshToken();
-    const r = await fetch(`${DB_URL}/sites/${LOCKED_SITE_KEY}.json?auth=${encodeURIComponent(token)}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(siteData)
-    });
-    if (!r.ok) return setStatus(`Yetki/Kayıt hatası (${r.status}).`);
-    setStatus("Kaydedildi. Sayfa anında güncellendi.");
-  } catch (e) {
-    setStatus("Hata: " + e.message);
-  }
-}
-
+$("toggle-pw").onclick = () => { const inp = $("password"); inp.type = inp.type === "password" ? "text" : "password"; };
 $("login-btn").onclick = async () => {
   const email = userToEmail($("username").value);
   const password = $("password").value;
-  if (!email || !password) return $("login-status").textContent = "Kullanıcı ve şifre gir.";
-  $("login-status").textContent = "Giriş yapılıyor...";
+  if (!email || !password) return $("login-msg").textContent = "Kullanıcı adı ve şifre girin.";
+  $("login-msg").textContent = "Giriş yapılıyor...";
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(API_KEY)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password, returnSecureToken: true })
   });
   const j = await r.json();
-  if (!r.ok) return $("login-status").textContent = "Kullanıcı veya şifre hatalı.";
-  auth = {
-    idToken: j.idToken,
-    refreshToken: j.refreshToken,
-    localId: j.localId,
-    email: j.email,
-    expiresAt: Date.now() + Number(j.expiresIn || 3600) * 1000
-  };
-  $("role-badge").textContent = `${LOCKED_SITE_KEY.toUpperCase()} · Aktif oturum`;
-  $("login-card").classList.add("hidden");
-  $("app").classList.remove("hidden");
+  if (!r.ok) return $("login-msg").textContent = "Kullanıcı adı veya şifre hatalı.";
+  auth = { idToken: j.idToken, refreshToken: j.refreshToken, expiresAt: Date.now() + Number(j.expiresIn || 3600) * 1000 };
+  $("login-view").classList.add("hidden");
+  $("app-view").classList.remove("hidden");
+  $("bottom-nav").classList.remove("hidden");
   await loadSite();
 };
+const doLogout = () => { auth = null; location.reload(); };
+$("logout-btn").onclick = doLogout;
+$("top-logout").onclick = doLogout;
+$("home-sync").onclick = async () => { await loadSite(); toast("Veriler yenilendi"); };
 
-$("logout-btn").onclick = () => { auth = null; location.reload(); };
-$("load-btn").onclick = loadSite;
-$("save-btn").onclick = saveSite;
-$("cancel-edit").onclick = resetForm;
+function openModal(acc = null) {
+  $("edit-id").value = acc ? acc.id : "";
+  $("modal-title").textContent = acc ? "IBAN Düzenle" : "Yeni IBAN Ekle";
+  $("m-save").textContent = acc ? "Güncelle" : "+ Ekle";
+  $("m-bank").value = acc ? acc.bank : "Vakıf Katılım";
+  $("m-eft").value = acc ? (acc.eft || "") : "00210";
+  $("m-rec").value = acc ? acc.recipient : "";
+  $("m-iban").value = acc ? acc.iban : "";
+  $("m-active").checked = acc ? acc.active !== false : true;
+  $("modal-back").classList.remove("hidden");
+}
+$("m-bank").onchange = () => { const opt = $("m-bank").selectedOptions[0]; if (opt?.dataset.eft) $("m-eft").value = opt.dataset.eft; };
+$("open-add").onclick = () => openModal(null);
+$("close-modal").onclick = () => $("modal-back").classList.add("hidden");
+$("modal-back").onclick = e => { if (e.target === $("modal-back")) $("modal-back").classList.add("hidden"); };
 
-$("save-acc").onclick = () => {
+$("m-save").onclick = async () => {
   const id = $("edit-id").value;
-  const acc = {
+  const item = {
     id: id || "acc-" + Date.now(),
-    bank: $("bank").value.trim(),
-    eft: $("eft").value.trim(),
-    recipient: $("recipient").value.trim().toUpperCase(),
-    iban: $("iban").value.replace(/\s+/g, "").toUpperCase()
+    bank: $("m-bank").value, eft: $("m-eft").value.trim(),
+    recipient: $("m-rec").value.trim().toUpperCase(),
+    iban: $("m-iban").value.replace(/\s+/g, "").toUpperCase(),
+    active: $("m-active").checked
   };
-  if (!acc.bank || !acc.recipient || !acc.iban) return setStatus("Banka, alıcı ve IBAN gerekli.");
-  if (id) siteData.accounts = siteData.accounts.map(x => x.id === id ? acc : x);
-  else siteData.accounts.push(acc);
-  resetForm();
-  renderList();
-  setStatus("Listeye işlendi. Yayınlamak için 'Kaydet'e bas.");
+  if (!item.recipient || !item.iban) return toast("Alıcı ve IBAN gerekli");
+  if (id) siteData.accounts = siteData.accounts.map(x => x.id === id ? item : x);
+  else siteData.accounts.push(item);
+  try { await pushSite(); renderAll(); $("modal-back").classList.add("hidden"); toast(id ? "Hesap güncellendi" : "Yeni IBAN eklendi"); }
+  catch (e) { toast(e.message); }
 };
 
-$("list").onclick = e => {
-  const del = e.target.dataset.del;
-  const edit = e.target.dataset.edit;
-  if (del) { siteData.accounts = siteData.accounts.filter(x => x.id !== del); renderList(); }
-  if (edit) {
-    const a = siteData.accounts.find(x => x.id === edit);
-    if (!a) return;
-    $("edit-id").value = a.id; $("bank").value = a.bank; $("eft").value = a.eft || "";
-    $("recipient").value = a.recipient; $("iban").value = a.iban;
-    $("form-title").textContent = "Hesabı Düzenle";
-    $("cancel-edit").classList.remove("hidden");
+$("iban-list").onclick = async e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const { edit, del, toggle } = btn.dataset;
+  if (edit) return openModal(siteData.accounts.find(x => x.id === edit));
+  if (toggle) {
+    siteData.accounts = siteData.accounts.map(x => x.id === toggle ? { ...x, active: !(x.active !== false) } : x);
+    renderAll();
+    try { await pushSite(); toast("Durum güncellendi"); } catch (err) { toast(err.message); }
   }
+  if (del) {
+    if (!confirm("Bu IBAN silinsin mi?")) return;
+    siteData.accounts = siteData.accounts.filter(x => x.id !== del);
+    renderAll();
+    try { await pushSite(); toast("IBAN silindi"); } catch (err) { toast(err.message); }
+  }
+};
+
+$("save-settings").onclick = async () => {
+  siteData.company = $("set-company").value.trim();
+  siteData.whatsapp = $("set-wp").value.replace(/\D/g, "");
+  try { await pushSite(); renderAll(); toast("Ayarlar kaydedildi"); } catch (e) { toast(e.message); }
 };
 </script>
 </body>
